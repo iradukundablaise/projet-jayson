@@ -1,0 +1,28 @@
+name: Front / Back unit tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        stack: [backend, frontend]
+        env: [dev, prod]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        working-directory: ./${{ matrix.stack }}
+        run: npm ci
+      
+      - name: Run tests
+        working-directory: ./${{ matrix.stack }}
+        run: npm test

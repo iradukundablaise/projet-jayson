@@ -1,0 +1,59 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.env
+
+# Build output
+dist/
+build/
+out/
+
+# ---------------------------
+# Python
+# ---------------------------
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+venv/
+env/
+pip-log.txt
+*.pyc
+
+# ---------------------------
+# IDE / Editor files
+# ---------------------------
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ---------------------------
+# OS files
+# ---------------------------
+.DS_Store
+Thumbs.db
+
+# ---------------------------
+# Logs
+# ---------------------------
+*.log
+
+# ---------------------------
+# Misc / Generated
+# ---------------------------
+*.sqlite3
+*.db
+*.bak
+*.tmp
+
+# ---------------------------
+# React / Frontend
+# ---------------------------
+coverage/
+.cache/
+public/static/
