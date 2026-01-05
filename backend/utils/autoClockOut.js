@@ -1,5 +1,6 @@
 import { Op } from "sequelize";
-import Clock from "../models/Clock.js";
+// Replace direct model file import with central models index
+import { Clock } from "../models/index.js";
 
 export const autoClockOut = async () => {
   try {
@@ -22,7 +23,7 @@ export const autoClockOut = async () => {
       clock.checkOut = now;
       clock.status = "closed";
       await clock.save();
-      console.log(`Auto clock-out appliqué pour userId=${clock.userId} (id=${clock.id})`);
+      console.log(`Auto clock-out appliqué pour userId=${clock.user_id} (id=${clock.id})`);
     }
 
     console.log(`${openClocks.length} clocks ont été fermées automatiquement.`);

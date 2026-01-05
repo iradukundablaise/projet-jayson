@@ -1,6 +1,6 @@
 // backend/models/index.js
 import { sequelize } from "../config/db.js";
-import User from "./User.js";
+import User from "./user.js";
 import Team from "./team.js";
 import Clock from "./Clock.js";
 import Report from "./report.js";
@@ -17,3 +17,6 @@ Report.belongsTo(User, { foreignKey: "user_id" });
 
 // Export global
 export { sequelize, User, Team, Clock, Report };
+
+// Added default export for convenience / backward compatibility
+export default { sequelize, User, Team, Clock, Report };

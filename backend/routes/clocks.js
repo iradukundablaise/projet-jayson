@@ -1,7 +1,7 @@
 
 import { DataTypes } from "sequelize";
 import express from "express";
-import sequelize from "../config/database.js";
+import { sequelize } from "../config/db.js";
 
 import Clock from "../models/Clock.js";
 import User from "../models/user.js";

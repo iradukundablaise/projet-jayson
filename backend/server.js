@@ -7,8 +7,8 @@ import { sequelize } from "./models/index.js";
 import usersRoutes from "./routes/users.js";
 import authRoutes from "./routes/auth.js";
 import clocksRoutes from "./routes/clocks.js";
-import teamsRoutes from "./routes/teams.js";   
-import reportsRoutes from "./routes/reports.js"; 
+// import teamsRoutes from "./routes/teams.js";   
+//import reportsRoutes from "./routes/reports.js"; 
 import { autoClockOut } from "./utils/autoClockOut.js";
 
 dotenv.config();
@@ -18,9 +18,9 @@ const app = express();
 // Configuration CORS
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: "*", //["Content-Type", "Authorization"],
     credentials: true,
   })
 );
@@ -30,10 +30,10 @@ app.use(express.json());
 
 // Routes principales
 app.use("/api/users", usersRoutes);
-app.use("/api", authRoutes);           
+app.use("/api/auth", authRoutes);           
 app.use("/api/clocks", clocksRoutes);
-app.use("/api/teams", teamsRoutes);    
-app.use("/api/reports", reportsRoutes); 
+// app.use("/api/teams", teamsRoutes);    
+// app.use("/api/reports", reportsRoutes); 
 
 // Port par défaut
 const PORT = process.env.PORT || 5000;

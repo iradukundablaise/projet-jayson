@@ -21,7 +21,14 @@ router.get("/", authenticateToken, async (req, res) => {
 // POST /users — Ajout d’un utilisateur
 router.post("/", async (req, res) => {
   try {
-    const { username, password, role } = req.body;
+    const { 
+      username, 
+      password,
+      firstName,
+      lastName,
+      email,
+      role 
+    } = req.body;
     if (!username || !password)
       return res.status(400).json({ error: "Username and password are required" });
 
@@ -32,6 +39,9 @@ router.post("/", async (req, res) => {
     const newUser = await User.create({
       username,
       password: hashedPassword,
+      first_name: firstName,
+      last_name: lastName,
+      email,
       role: role || "employee",
     });
 
